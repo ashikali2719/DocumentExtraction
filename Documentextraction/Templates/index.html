@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📄 Document Extraction App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="main">
+    <div class="upload-box">
+      <h1>📄 Document Extraction</h1>
+      <p>Upload multiple PDFs or images to extract text instantly.</p>
+
+      <form id="uploadForm" enctype="multipart/form-data">
+        <label class="file-label">
+          <input type="file" id="fileInput" name="files" multiple accept=".pdf,.png,.jpg,.jpeg">
+          Choose Files
+        </label>
+        <button type="submit">Upload & Extract</button>
+      </form>
+
+      <div id="loading" class="loading">⏳ Extracting text, please wait...</div>
+    </div>
+
+    <div id="result" class="result-section"></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
